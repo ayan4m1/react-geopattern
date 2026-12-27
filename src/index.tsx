@@ -3,10 +3,14 @@ import { generate, Pattern, PatternOptions } from 'geopattern';
 
 const moduleCache = new Map<string, Pattern>();
 
+// Without options, the key is the input string itself.
+const getCacheKey = (string: string, options?: PatternOptions): string =>
+  options ? JSON.stringify([string, options]) : string;
+
 /**
  * Create and cache or return a cached GeoPattern object.
  *
- * @param string The cache key / data to hash.
+ * @param string The data to hash. Combined with options (if any) to form the cache key.
  * @param options? PatternOptions, see GeoPattern docs.
  * @param cache? Map to use as a cache. If none is passed, a module-level cache is used.
  * @returns A Pattern object.
@@ -16,11 +20,12 @@ export const useGeoPattern = (
   options?: PatternOptions,
   cache: Map<string, Pattern> = moduleCache
 ): Pattern => {
-  const isCached = cache.has(string);
-  const pattern = isCached ? cache.get(string)! : generate(string, options);
+  const key = getCacheKey(string, options);
+  const isCached = cache.has(key);
+  const pattern = isCached ? cache.get(key)! : generate(string, options);
 
   if (!isCached) {
-    cache.set(string, pattern);
+    cache.set(key, pattern);
   }
 
   return pattern;

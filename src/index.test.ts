@@ -34,6 +34,19 @@ describe('useGeoPattern', () => {
     expect(generate).toHaveBeenCalledTimes(1);
   });
 
+  it('caches separately for different options', () => {
+    const testKey = 'optionsTest';
+
+    useGeoPattern(testKey, undefined, cache);
+    useGeoPattern(testKey, { color: '#ff0000' }, cache);
+    useGeoPattern(testKey, { color: '#00ff00' }, cache);
+    expect(generate).toHaveBeenCalledTimes(3);
+
+    // equal options hit the cache even if the object identity differs
+    useGeoPattern(testKey, { color: '#ff0000' }, cache);
+    expect(generate).toHaveBeenCalledTimes(3);
+  });
+
   it('caches externally if Map is provided', () => {
     const key = 'key';
     const value: Pattern = {
