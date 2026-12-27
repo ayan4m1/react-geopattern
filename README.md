@@ -24,9 +24,40 @@ Use [GeoPattern](https://github.com/btmills/geopattern) from [React](https://git
 
 ## usage
 
-This package provides one primary hook, `useGeoPattern`. The first two arguments are the same as those of `GeoPattern.generate`, namely an input string and an options object. The third argument is optional and allows you to override the caching behavior by providing your own instance of `Map<string, Pattern>`.
+This package provides a hook, `useGeoPattern` and a component, `<GeoPattern>`.
+
+### useGeoPattern hook
+
+The first two arguments are the same as those of `GeoPattern.generate`, namely an input string and an options object. The third argument is optional and allows you to override the caching behavior by providing your own instance of `Map<string, Pattern>`.
 
 The most direct way of rendering the returned `Pattern` object is to call .toDataUrl() on it. Use the result in your CSS via the `style` prop or another prop that your style framework exposes (e.g. `sx` in Material-UI).
+
+### `<GeoPattern>` component
+
+| Prop      | Type             | Required | Default | Description                                                    |
+| --------- | ---------------- | -------- | ------- | -------------------------------------------------------------- |
+| `value`   | `string`         | Yes      | -       | Input string used to generate the pattern.                     |
+| `options` | `PatternOptions` | No       | -       | Options object passed to `GeoPattern.generate`.                |
+| `as`      | `ElementType`    | No       | `'div'` | Element or component to render with the pattern as background. |
+
+Any other HTML attributes, as well as `children`, are passed to the rendered element. `style` is merged with the generated pattern, which always overrides `backgroundImage`.
+
+```tsx
+import { GeoPattern } from 'react-geopattern';
+
+export default function TestComponent() {
+  return (
+    <GeoPattern
+      as="section"
+      options={{ color: '#ff0000' }}
+      style={{ width: 300 }}
+      value="input-string"
+    >
+      Test
+    </GeoPattern>
+  );
+}
+```
 
 ## examples
 
