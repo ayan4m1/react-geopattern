@@ -1,18 +1,19 @@
 import eslint from '@eslint/js';
 import tslint from 'typescript-eslint';
-import eslintPluginReact from 'eslint-plugin-react';
+import { defineConfig } from 'eslint/config';
+import { configs as reactConfigs } from 'eslint-plugin-react';
 import eslintPluginPrettier from 'eslint-plugin-prettier/recommended';
 
-export default tslint.config(
+export default defineConfig(
   eslint.configs.recommended,
   ...tslint.configs.recommended,
-  eslintPluginReact.configs.flat.recommended,
-  eslintPluginReact.configs.flat['jsx-runtime'],
+  reactConfigs.flat.recommended,
+  reactConfigs.flat['jsx-runtime'],
   {
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.tsx'],
     settings: {
       react: {
-        version: '18'
+        version: 'detect'
       }
     }
   },
