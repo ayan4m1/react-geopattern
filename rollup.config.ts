@@ -14,5 +14,9 @@ export default {
       format: 'cjs'
     }
   ],
-  plugins: [nodeExternals(), typescript(), terser()]
+  plugins: [
+    nodeExternals(),
+    typescript({ tsconfig: './tsconfig.build.json' }),
+    terser()
+  ]
 };

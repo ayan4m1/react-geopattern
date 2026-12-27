@@ -4,8 +4,8 @@
     "declaration": true,
     "rootDir": "./src",
     "outDir": "./lib",
-    "lib": ["esnext"]
+    "lib": ["esnext"],
+    "types": ["jest"]
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["src/**/*.test.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
 }
