@@ -1,3 +1,4 @@
+import { ElementType, HTMLAttributes } from 'react';
 import { generate, Pattern, PatternOptions } from 'geopattern';
 
 const moduleCache = new Map<string, Pattern>();
@@ -16,11 +17,36 @@ export const useGeoPattern = (
   cache: Map<string, Pattern> = moduleCache
 ): Pattern => {
   const isCached = cache.has(string);
-  const pattern = isCached ? cache.get(string) : generate(string, options);
+  const pattern = isCached ? cache.get(string)! : generate(string, options);
 
   if (!isCached) {
     cache.set(string, pattern);
   }
 
   return pattern;
+};
+
+interface GeoPatternProps extends HTMLAttributes<HTMLElement> {
+  as?: ElementType;
+  options?: PatternOptions;
+  value: string;
+}
+
+export const GeoPattern = ({
+  as: Tag = 'div',
+  children,
+  options,
+  value,
+  ...props
+}: GeoPatternProps) => {
+  const pattern = useGeoPattern(value, options);
+
+  return (
+    <Tag
+      {...props}
+      style={{ ...props.style, backgroundImage: pattern.toDataUrl() }}
+    >
+      {children}
+    </Tag>
+  );
 };

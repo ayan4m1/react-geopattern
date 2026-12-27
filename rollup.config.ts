@@ -1,8 +1,9 @@
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
+import nodeExternals from 'rollup-plugin-node-externals';
 
 export default {
-  input: './src/index.ts',
+  input: './src/index.tsx',
   output: [
     {
       file: './lib/index.js',
@@ -13,6 +14,5 @@ export default {
       format: 'cjs'
     }
   ],
-  external: ['geopattern'],
-  plugins: [typescript(), terser()]
+  plugins: [nodeExternals(), typescript(), terser()]
 };
