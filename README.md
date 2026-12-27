@@ -34,11 +34,12 @@ The most direct way of rendering the returned `Pattern` object is to call .toDat
 
 ### `<GeoPattern>` component
 
-| Prop      | Type             | Required | Default | Description                                                    |
-| --------- | ---------------- | -------- | ------- | -------------------------------------------------------------- |
-| `value`   | `string`         | Yes      | -       | Input string used to generate the pattern.                     |
-| `options` | `PatternOptions` | No       | -       | Options object passed to `GeoPattern.generate`.                |
-| `as`      | `ElementType`    | No       | `'div'` | Element or component to render with the pattern as background. |
+| Prop      | Type                   | Required | Default | Description                                                          |
+| --------- | ---------------------- | -------- | ------- | -------------------------------------------------------------------- |
+| `value`   | `string`               | Yes      | -       | Input string used to generate the pattern.                           |
+| `options` | `PatternOptions`       | No       | -       | Options object passed to `GeoPattern.generate`.                      |
+| `as`      | `ElementType`          | No       | `'div'` | Element or component to render with the pattern as background.       |
+| `cache`   | `Map<string, Pattern>` | No       | -       | Map used to cache patterns. Defaults to a shared module-level cache. |
 
 Any other HTML attributes, as well as `children`, are passed to the rendered element. `style` is merged with the generated pattern, which always overrides `backgroundImage`.
 

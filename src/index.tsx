@@ -33,18 +33,27 @@ export const useGeoPattern = (
 
 interface GeoPatternProps extends HTMLAttributes<HTMLElement> {
   as?: ElementType;
+  cache?: Map<string, Pattern>;
   options?: PatternOptions;
   value: string;
 }
 
+/**
+ * Wraps a component or element with a GeoPattern-generated background image.
+ *
+ * @see GeoPatternProps
+ * @param props Props
+ * @returns Component
+ */
 export const GeoPattern = ({
   as: Tag = 'div',
+  cache = moduleCache,
   children,
   options,
   value,
   ...props
 }: GeoPatternProps) => {
-  const pattern = useGeoPattern(value, options);
+  const pattern = useGeoPattern(value, options, cache);
 
   return (
     <Tag
